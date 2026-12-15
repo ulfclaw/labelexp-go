@@ -63,3 +63,10 @@ func TestNormalizeLabels(t *testing.T) {
 		}
 	}
 }
+
+func TestNormalizeLabelsEmpty(t *testing.T) {
+	got := NormalizeLabels([]string{"", "  "})
+	if len(got) != 0 {
+		t.Fatalf("got %v, want no labels", got)
+	}
+}
